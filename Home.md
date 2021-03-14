@@ -9,6 +9,9 @@ This project was inspired by [Kaije](https://www.twitch.tv/kaije), because their
 By reading the specific channel topic for when channel points are redeemed, this
 app can intercept those events, and given a redemption that is configured to include `TwitchSongRequests` in the title, we can act react by taking the input for the reward redemption by queueing up a song in the user's Spotify player.
 
+> TODO: take screenshots of e2e workflow to document here
+
+### Architecture
 The overall proposed archicture is shown below, and explained in greater detail:
 
 ![Overall Architecture](https://github.com/SaxyPandaBear/TwitchSongRequests/blob/mainline/architecture/architecture.png?raw=true)
