@@ -11,7 +11,7 @@ This section outlines the design of the system, and how each of the components w
 
 ### Twitch stream activity monitor
 
-### OAuth token manager
+### Authentication and authorization
 
 ### User data
 
