@@ -12,6 +12,6 @@ app can intercept those events, and given a redemption that is configured to inc
 > TODO: take screenshots of e2e workflow to document here
 
 ### Architecture
-The overall proposed archicture is shown below, and explained in greater detail:
+The overall proposed archicture is shown below, and explained in greater detail in a separate wiki:
 
 ![Overall Architecture](https://github.com/SaxyPandaBear/TwitchSongRequests/blob/mainline/architecture/architecture.png?raw=true)
