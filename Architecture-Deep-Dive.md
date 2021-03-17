@@ -21,7 +21,7 @@ When the app receives a channel point redemption from a given channel topic, it 
 The queueing function is an AWS Lambda that receives events from an SQS queue. The messages on the queue indicate a Twitch channel ID, and the Spotify URI to queue up. The channel ID is used as a primary key to fetch the Spotify OAuth token, in order to queue the input Spotify URI in the user's player.
 
 ### Twitch stream activity monitor
-The stream activity monitor workflow is a mechanism to passively check whether the given Twitch channel is currently live, and if the channel is not live when this workflow runs, it initiates the steps necessary to delete/free up resources (revoking OAuth access tokens, deleting DynamoDB records, and disconnecting from the user's channel topic). This will be executed in a state machine controlled in an AWS Step Function.
+The stream activity monitor workflow is a mechanism to passively check whether the given Twitch channel is currently live, If a channel is not live when this workflow runs, the workflow initiates the steps necessary to delete/free up resources (revoking OAuth access tokens, deleting DynamoDB records, and disconnecting from the user's channel topic). The purpose of this monitor is to clean up stale usage, so that we can have more capacity for other users. This will be executed in a state machine controlled in an AWS Step Function.
 
 This workflow runs on a fixed time schedule with a CloudWatch event. The general order of operations is:
 1. Scan/page through all of the active channels that are using the service, that have a connection check-in time from later than an hour before the start of the job
@@ -29,6 +29,8 @@ This workflow runs on a fixed time schedule with a CloudWatch event. The general
 3. For the channels that are no longer live, initiate a request to stop the connection(s) to Twitch in the event interceptor, as well as delete the associated record(s) in Secrets Manager and DynamoDB. This can be done [in parallel](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-parallel-state.html) with separate steps. It's safe to do in parallel because the channel is already offline so there shouldn't be any disruption to their service.
 
 ### Authentication and authorization
+
+> TODO: finish this
 
 ### User data
 
