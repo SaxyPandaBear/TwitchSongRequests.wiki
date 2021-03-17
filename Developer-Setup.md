@@ -31,24 +31,27 @@ In order to configure this project properly, you will need access to a [Spotify 
 ## Running the project
 ### Running individual modules locally
 
-There's some cobwebs here, but ideally, you would run `gradle run` in order to start a specific module, if it makes sense to run that module standalone (this is not necessarily the case for something like an event-based workflow).
+There's some cobwebs here, but ideally, you would run `gradle {module}:run` where `module` is the sub-project, such as `queue-song-lambda`. This should only work if it makes sense to run that module standalone (this is not necessarily the case for something like an event-based workflow).
 
 > TODO: finish this
 
 ### Running the whole project
 
-Running `gradle run` from the root project should spin up Localstack, and all of the required local infrastructure, and then also bootstrap the applications to connect to those local services to have a fully functional ecosystem on your dev environment.
+Running `gradle start-local` should spin up Localstack, and all of the required local infrastructure, and then also bootstrap the applications to connect to those local services to have a fully functional ecosystem on your dev environment. Note that this is not the same as running `gradle run`, which would call the `run` task from each of the child modules.
 
 > TODO: write this magic orchestration
 
 ## Testing
 ### Testing individual modules
-In the specific module, run `gradle test`
+Run `gradle {module}:test`, where `module` is the sub-project, such as `queue-song-lambda`.
 
 ### Testing the whole project
-Each of the modules should have a `test` task configured, so just running `gradle test` from the root project should test all of the modules.
+Each of the modules should have a `test` task configured, so just running `gradle test` should test all of the modules.
 
 ## Deployment
 I don't know, man.
+
+### Lambdas
+Run `gradle packageZip` to package all of the Lambda zip files, or package a specific module by running `gradle {module}:packageZip`
 
 > TODO: all of this
