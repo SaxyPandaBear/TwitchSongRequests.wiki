@@ -1,3 +1,51 @@
-This section details the technology that is used in developing, testing, and deploying this project
+This section details the technology that is used in developing, testing, and deploying this project, as well as how you can get started
+
+## Software development environment
+I (_SaxyPandaBear_) code almost exclusively on JetBrains IDEs - namely IntelliJ. The project includes the `.idea` folder, with project configuration baked in, so it should be simple to set up with IntelliJ. I also do most of my coding on a MacBook Pro, though this is partly because I tend to travel a lot on the weekends (when I would have the most free time to code on personal projects), and mostly because I am not able to get Docker on my personal Windows desktop.
+
+## Tech used
+* Gradle 6+
+* Docker
+* Java 8
+* Scala 2.12
+* Angular 10+ (and the CLI)
+* NPM (which comes with some version of NodeJS - using 12+)
+* AWS components (Lambda, EC2, SQS, DynamoDB, etc)
+* [AWS CDK](https://aws.amazon.com/cdk/)
+* [Localstack](https://github.com/localstack/localstack)
+
+## Getting set up
+The first thing you need to do is to clone the repo:
+```bash
+git clone https://github.com/SaxyPandaBear/TwitchSongRequests.git # or through SSH
+cd TwitchSongRequests
+```
+
+In order to configure this project properly, you will need access to a [Spotify Developer](https://developer.spotify.com/dashboard) credential, and a [Twitch Developer](https://dev.twitch.tv/console) credential. Both of these can be created for free by creating accounts with those respective services.
 
 > TODO: finish this
+
+## Running the project
+### Running individual modules locally
+
+There's some cobwebs here, but ideally, you would run `gradle run` in order to start a specific module, if it makes sense to run that module standalone (this is not necessarily the case for something like an event-based workflow).
+
+> TODO: finish this
+
+### Running the whole project
+
+Running `gradle run` from the root project should spin up Localstack, and all of the required local infrastructure, and then also bootstrap the applications to connect to those local services to have a fully functional ecosystem on your dev environment.
+
+> TODO: write this magic orchestration
+
+## Testing
+### Testing individual modules
+In the specific module, run `gradle test`
+
+### Testing the whole project
+Each of the modules should have a `test` task configured, so just running `gradle test` from the root project should test all of the modules.
+
+## Deployment
+I don't know, man.
+
+> TODO: all of this
