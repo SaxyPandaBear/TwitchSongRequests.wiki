@@ -3,7 +3,7 @@ This section details the technology that is used in developing, testing, and dep
 ## Software development environment
 I (_SaxyPandaBear_) code almost exclusively on JetBrains IDEs - namely IntelliJ. The project includes the `.idea` folder, with project configuration baked in, so it should be simple to set up with IntelliJ. I also do most of my coding on a MacBook Pro, though this is partly because I tend to travel a lot on the weekends (when I would have the most free time to code on personal projects), and mostly because I am not able to get Docker on my personal Windows desktop.
 
-## Tech used
+## Tech used (a non-exhaustive list, most likely)
 * Gradle 6+
 * Docker
 * Java 8
@@ -13,6 +13,9 @@ I (_SaxyPandaBear_) code almost exclusively on JetBrains IDEs - namely IntelliJ.
 * AWS components (Lambda, EC2, SQS, DynamoDB, etc)
 * [AWS CDK](https://aws.amazon.com/cdk/)
 * [Localstack](https://github.com/localstack/localstack)
+* (tentatively) Python3.8+
+
+> If you're curious about particular libraries used, check the `build.gradle` files for the Scala projects, or the `package.json` for the JS ones, or the Pipfile for Python stuff.
 
 ## Getting set up
 The first thing you need to do is to clone the repo:
