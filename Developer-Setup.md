@@ -31,19 +31,27 @@ In order to configure this project properly, you will need access to a [Spotify 
 ## Running the project
 ### Running individual modules locally
 
-There's some cobwebs here, but ideally, you would run `gradle {module}:run` where `module` is the sub-project, such as `queue-song-lambda`. This should only work if it makes sense to run that module standalone (this is not necessarily the case for something like an event-based workflow).
+There's some cobwebs here, but ideally, you would run `gradle :{module}:run` where `module` is the sub-project, such as `queue-song-lambda`. This should only work if it makes sense to run that module standalone (this is not necessarily the case for something like an event-based workflow).
 
 > TODO: finish this
 
 ### Running the whole project
 
-Running `gradle start-local` should spin up Localstack, and all of the required local infrastructure, and then also bootstrap the applications to connect to those local services to have a fully functional ecosystem on your dev environment. Note that this is not the same as running `gradle run`, which would call the `run` task from each of the child modules.
+I haven't figured out how to get localstack to start as part of the Gradle task for orchestrating the project, but if someone figures it out, feel free to make a PR for it.
+
+Until then, this project expects localstack to already be running locally at `localhost:4566`. This can be done easily by running:
+```bash
+pipenv run localstack start
+```
+I've tried running this in the background, i.e.: `localstack start &`, but trying to start another task afterwards causes localstack to exit. Not sure what to do about this. It is possible that the only way to get it working in the background is using the `docker-compose` (the localstack docker-compose file is located in the root project).
+
+Running `gradle runLocalService` should orchestrate the start-up processes for the service, including bootstrapping the applications to connect localstack services to have a fully functional ecosystem on your dev environment. Note that this is not the same as running `gradle run`, which would call the `run` task from each of the child modules.
 
 > TODO: write this magic orchestration
 
 ## Testing
 ### Testing individual modules
-Run `gradle {module}:test`, where `module` is the sub-project, such as `queue-song-lambda`.
+Run `gradle :{module}:test`, where `module` is the sub-project, such as `queue-song-lambda`.
 
 ### Testing the whole project
 Each of the modules should have a `test` task configured, so just running `gradle test` should test all of the modules.
