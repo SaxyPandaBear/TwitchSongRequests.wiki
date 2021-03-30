@@ -18,6 +18,9 @@ The interceptor manages it's own connections, and is able to accept SQS messages
 
 When the app receives a channel point redemption from a given channel topic, it parses the event, and determines if the app needs to act on the event by checking for `TwitchSongRequests` in the title of the event. If so, then the app parses the user input to send the Spotify URI that it expects in an SQS message to a queue that is connected as an event source to the queueing Lambda.
 
+## Latency considerations
+Ideally, we would do all of the validations upfront with respect to the user submitted Spotify URI. Unfortunately, it doesn't make sense to in order to maintain a low latency execution for each event. that is parsed. In order to validate that the Spotify URI is truly valid, we would have to make a roundtrip request to Spotify (also authenticated) in order to check if the URI exists. This added latency means it takes longer for us to parse an event, and in the scenario where there are a lot of events streaming in (such as from a large channel), we introduce the concern of dropping messages because we are too slow in processing.
+
 # Spotify queueing function
 The queueing function is an AWS Lambda that receives events from an SQS queue. The messages on the queue indicate a Twitch channel ID, and the Spotify URI to queue up. The channel ID is used as a primary key to fetch the Spotify OAuth token, in order to queue the input Spotify URI in the user's player.
 
