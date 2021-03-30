@@ -13,7 +13,8 @@ I (_SaxyPandaBear_) code almost exclusively on JetBrains IDEs - namely IntelliJ.
 * AWS components (Lambda, EC2, SQS, DynamoDB, etc)
 * [AWS CDK](https://aws.amazon.com/cdk/)
 * [Localstack](https://github.com/localstack/localstack)
-* (tentatively) Python3.8+
+* Python3.8+
+* [Pipenv](https://pypi.org/project/pipenv/)
 
 > If you're curious about particular libraries used, check the `build.gradle` files for the Scala projects, or the `package.json` for the JS ones, or the Pipfile for Python stuff.
 
@@ -39,13 +40,13 @@ There's some cobwebs here, but ideally, you would run `gradle :{module}:run` whe
 
 I haven't figured out how to get localstack to start as part of the Gradle task for orchestrating the project, but if someone figures it out, feel free to make a PR for it.
 
-Until then, this project expects localstack to already be running locally at `localhost:4566`. This can be done easily by running:
+Until then, this project expects localstack to already be running locally at `localhost:4566`. This can be done easily in a separate terminal by running:
 ```bash
 pipenv run localstack start
 ```
 I've tried running this in the background, i.e.: `localstack start &`, but trying to start another task afterwards causes localstack to exit. Not sure what to do about this. It is possible that the only way to get it working in the background is using the `docker-compose` (the localstack docker-compose file is located in the root project).
 
-Running `gradle runLocalService` should orchestrate the start-up processes for the service, including bootstrapping the applications to connect localstack services to have a fully functional ecosystem on your dev environment. Note that this is not the same as running `gradle run`, which would call the `run` task from each of the child modules.
+Executing `gradle runLocalService` should orchestrate the start-up processes for the service, including bootstrapping the applications to connect localstack services to have a fully functional ecosystem on your dev environment. Note that this is not the same as running `gradle run`, which would call the `run` task from each of the child modules.
 
 > TODO: write this magic orchestration
 
