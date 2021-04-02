@@ -32,6 +32,11 @@ This workflow runs on a fixed time schedule with a CloudWatch event. The general
 2. [Map](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-map-state.html) over all of the records, and if a channel is still live on Twitch, update the check-in time, otherwise pass the channel to the next step
 3. For the channels that are no longer live, initiate a request to stop the connection(s) to Twitch in the event interceptor, as well as delete the associated record(s) in Secrets Manager and DynamoDB. This can be done [in parallel](https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-parallel-state.html) with separate steps. It's safe to do in parallel because the channel is already offline so there shouldn't be any disruption to their service.
 
+## Twitch API usage
+In a perfect, parallel world, we could use the [Search API](https://dev.twitch.tv/docs/api/reference#search-channels) in order to make a separate request per channel that needs to be checked, and act on them all in parallel. This, however, does not fly in the real world, where we have to deal with the capacity of the server we are interacting with, whether it's their scale, or API limits defined by them, etc. Because of these real-world implications, we should (again, ideally) make a single request upfront to get the entire universe of streams, and then filter based on our needs. Again, this is impractical, because doing that requires to hold all of the items in memory, and this does not scale well for a cost-efficient serverless workflow.
+
+This needs to be addressed.
+
 # Authentication and authorization
 
 ![Secret management architecture](https://github.com/SaxyPandaBear/TwitchSongRequests/blob/mainline/architecture/oauth_management.png?raw=true)
